@@ -185,3 +185,59 @@ footer a:hover {
     align-items: center;
   }
 }
+
+.reviews {
+  background-color: #fff;
+  padding: 20px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.reviews h2 {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+.reviews ul {
+  list-style: none;
+  margin-bottom: 16px;
+}
+
+.reviews li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e1e6f0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4a5571;
+}
+
+.reviews li.empty {
+  border-bottom: 0;
+}
+
+.review-date {
+  color: #8a96b0;
+  font-size: 12px;
+}
+
+.review-rating {
+  color: #e6a100;
+  font-weight: 600;
+}
+
+.review-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.review-actions a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.review-actions a.danger {
+  color: #c0392b;
+}

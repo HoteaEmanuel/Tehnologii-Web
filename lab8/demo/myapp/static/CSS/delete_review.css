@@ -1,0 +1,89 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #eef1f6;
+  color: #1b2a4a;
+}
+
+.card {
+  background: #fff;
+  width: 420px;
+  max-width: 92vw;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+form p {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  padding: 9px 10px;
+  border: 1px solid #c5cde0;
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.errorlist {
+  list-style: none;
+  color: #c0392b;
+  font-size: 13px;
+}
+
+button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #3498db;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+.back {
+  display: inline-block;
+  margin-left: 14px;
+  color: #4a5571;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: #3498db;
+}
+
+p {
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+button.danger {
+  background-color: #c0392b;
+}
+
+button.danger:hover {
+  background-color: #a93226;
+}

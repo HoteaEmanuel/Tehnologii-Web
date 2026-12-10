@@ -48,6 +48,26 @@
         <a href="{% url 'galerie' %}" class="btn">Vezi mai mult</a>
       </div>
     </section>
+
+    <section class="reviews">
+      <h2>Recenzii</h2>
+      <ul>
+        {% for review in reviews %}
+        <li>
+          <p><strong>{{ review.email }}</strong> <span class="review-date">({{ review.date }})</span></p>
+          <p class="review-rating">Rating: {{ review.rating }}/5</p>
+          <p>{{ review.comment }}</p>
+          <div class="review-actions">
+            <a href="{% url 'update_review' review.id %}">Editeaza</a>
+            <a href="{% url 'delete_review' review.id %}" class="danger">Sterge</a>
+          </div>
+        </li>
+        {% empty %}
+        <li class="empty">Nu exista recenzii inca.</li>
+        {% endfor %}
+      </ul>
+      <a href="{% url 'submit_review' %}" class="btn">Lasa o recenzie</a>
+    </section>
   </main>
 
   <footer>

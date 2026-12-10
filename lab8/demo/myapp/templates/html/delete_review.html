@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sterge recenzie</title>
+  <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/delete_review.css' %}">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>Sterge recenzia</h1>
+      <p>Sigur vrei sa stergi recenzia lui <strong>{{ review.email }}</strong>?</p>
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="danger">Sterge</button>
+      </form>
+      <a class="back" href="{% url 'home' %}">Anuleaza</a>
+    </section>
+  </main>
+</body>
+</html>

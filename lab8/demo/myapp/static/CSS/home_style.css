@@ -21,6 +21,7 @@ body {
 }
 
 main.container {
+  flex-direction: column;
   width: 900px;
   max-width: 100%;
   margin: 0 auto;
@@ -240,4 +241,24 @@ footer a:hover {
 
 .review-actions a.danger {
   color: #c0392b;
+}
+
+.reviews {
+  width: 100%;
+}
+
+.reviews li p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 750px) {
+  .reviews {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .reviews .btn {
+    display: block;
+    text-align: center;
+  }
 }

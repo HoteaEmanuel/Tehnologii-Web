@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editeaza recenzie</title>
+  <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/update_review.css' %}">
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>Editeaza recenzia</h1>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salveaza modificarile</button>
+      </form>
+      <a class="back" href="{% url 'home' %}">Inapoi acasa</a>
+    </section>
+  </main>
+</body>
+</html>

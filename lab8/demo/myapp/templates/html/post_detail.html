@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }}</title>
+  <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/post_detail.css' %}">
+</head>
+<body>
+  <main class="page">
+    <article class="card">
+      <h1>{{ post.title }}</h1>
+      <p class="post-date">Postat pe {{ post.post_date }}</p>
+      <img src="{{ post.image.url }}" alt="{{ post.title }}">
+      <p>{{ post.paragraph }}</p>
+      <p class="details">{{ post.more_details_for_the_dedicated_page }}</p>
+      <a class="back" href="{% url 'home' %}">Inapoi acasa</a>
+    </article>
+  </main>
+</body>
+</html>

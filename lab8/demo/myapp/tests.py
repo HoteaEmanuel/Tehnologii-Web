@@ -1,7 +1,47 @@
-from django.test import TestCase
-from django.urls import reverse
+import io
+import shutil
+import tempfile
 
-from .models import Review
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from django.urls import reverse
+from PIL import Image
+
+from .models import Post, Review
+
+TEMP_MEDIA = tempfile.mkdtemp()
+
+
+def make_image():
+    buf = io.BytesIO()
+    Image.new('RGB', (4, 4), 'blue').save(buf, 'PNG')
+    return SimpleUploadedFile('t.png', buf.getvalue(), content_type='image/png')
+
+
+@override_settings(MEDIA_ROOT=TEMP_MEDIA)
+class PostTests(TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(TEMP_MEDIA, ignore_errors=True)
+
+    def setUp(self):
+        self.post = Post.objects.create(
+            title='Primul post', post_date='2026-12-01', image=make_image(),
+            paragraph='Rezumat', more_details_for_the_dedicated_page='Detalii extinse')
+
+    def test_home_lists_posts_with_detail_link(self):
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'Primul post')
+        self.assertContains(response, reverse('post_detail', args=[self.post.id]))
+
+    def test_post_detail_shows_extra_details(self):
+        response = self.client.get(reverse('post_detail', args=[self.post.id]))
+        self.assertContains(response, 'Rezumat')
+        self.assertContains(response, 'Detalii extinse')
+
+    def test_post_detail_404(self):
+        self.assertEqual(self.client.get(reverse('post_detail', args=[999])).status_code, 404)
 
 
 class ReviewCrudTests(TestCase):

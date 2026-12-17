@@ -6,6 +6,7 @@ urlpatterns = [
     path('login/', views.login, name='login'),
     path('register/', views.register, name='register'),
     path('home/', views.home, name='home'),
+    path('post/<int:post_id>/', views.post_detail, name='post_detail'),
     path('universities/', views.universities, name='universities'),
     path('galerie/', views.galerie, name='galerie'),
     path('chatbot/', views.chatbot, name='chatbot'),

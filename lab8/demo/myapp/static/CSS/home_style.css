@@ -262,3 +262,62 @@ footer a:hover {
     text-align: center;
   }
 }
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 40px 0 20px;
+}
+
+.post {
+  display: flex;
+  gap: 20px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.post .img-small {
+  width: 220px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.post-title {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.post-date {
+  margin-bottom: 10px;
+  color: #8a96b0;
+  font-size: 12px;
+}
+
+.post-body p {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4a5571;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 750px) {
+  .posts {
+    margin: 20px 0;
+  }
+
+  .post {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .post .img-small {
+    width: 100%;
+    height: 180px;
+  }
+}
